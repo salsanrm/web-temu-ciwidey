@@ -1,3 +1,15 @@
+UTS Pemrograman Web 1
+Dosen Pengampu : Nova Agustina, S.T., M.Kom.
+
+Nama  : Salsa Nur Maulani
+NIM   :  242011015
+Kelas : TIF RP 24F
+
+Nama Aplikasi : Temu Ciwidey
+Teknologi yang digunakan :
+1. HTML, CSS (Bootstrap), Javascript
+2. Postman
+
 Screenshoot Tampilan Aplikasi
 <img width="1366" height="872" alt="login" src="https://github.com/user-attachments/assets/66f04d84-b6df-4e78-814a-93e84827f108" />
 <img width="1366" height="1044" alt="register" src="https://github.com/user-attachments/assets/37f6f1ba-47ac-43ed-9df1-27d065d4cfad" />
