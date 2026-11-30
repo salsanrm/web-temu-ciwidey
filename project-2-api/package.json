@@ -1,0 +1,12 @@
+{
+  "name": "temuciwidey-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RESTful CRUD API TemuCiwidey menggunakan Node.js dan data JSON",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

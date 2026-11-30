@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi Akun — TemuCiwidey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="auth-wrapper">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+          <div class="auth-card row g-0">
+            <!-- Panel Informasi Kiri -->
+            <div class="col-md-5 auth-side-panel d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-terracotta mb-3">Registrasi Portal</span>
+                <h2 class="h4 fw-bold mb-3">Buat Akun TemuCiwidey</h2>
+                <p class="text-white-50 small lh-lg mb-4">
+                  Daftarkan akun Anda untuk mengakses Menu Utama Dashboard pengelolaan paket wisata, layanan dokumentasi, dan inventaris e-ticket Ciwidey.
+                </p>
+                <ul class="list-unstyled small d-grid gap-2 text-white-50">
+                  <li><i class="bi bi-check-circle-fill text-terracotta me-2"></i>Validasi data pendaftaran client-side</li>
+                  <li><i class="bi bi-check-circle-fill text-terracotta me-2"></i>Sinkron langsung dengan halaman Login</li>
+                  <li><i class="bi bi-check-circle-fill text-terracotta me-2"></i>Akses katalog &amp; statistik inventaris</li>
+                </ul>
+              </div>
+              <div class="pt-4 border-top border-secondary-subtle small text-white-50">
+                Sudah memiliki akun?
+                <a href="login.html" class="text-white fw-bold text-decoration-underline ms-1">Masuk di sini</a>
+              </div>
+            </div>
+
+            <!-- Panel Formulir Kanan -->
+            <div class="col-md-7 p-4 p-lg-5">
+              <h3 class="h4 fw-bold text-deep-pine mb-1">Formulir Pendaftaran</h3>
+              <p class="text-muted small mb-4">Lengkapi seluruh data di bawah ini dengan benar.</p>
+
+              <div id="registerAlert" class="alert d-none" role="alert"></div>
+
+              <form id="registerForm" novalidate>
+                <div class="mb-3">
+                  <label for="regNama" class="form-label fw-semibold small">Nama Lengkap</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-tea-mist text-deep-pine"><i class="bi bi-person"></i></span>
+                    <input type="text" class="form-control" id="regNama" placeholder="Contoh: Salsa Nur Maulani" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="regUsername" class="form-label fw-semibold small">Email / Username</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-tea-mist text-deep-pine"><i class="bi bi-envelope"></i></span>
+                    <input type="text" class="form-control" id="regUsername" placeholder="salsa@temuciwidey.id atau username" required>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="regWhatsapp" class="form-label fw-semibold small">No. WhatsApp</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-tea-mist text-deep-pine"><i class="bi bi-whatsapp"></i></span>
+                    <input type="tel" class="form-control" id="regWhatsapp" placeholder="081234567890" required>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-sm-6">
+                    <label for="regPassword" class="form-label fw-semibold small">Kata Sandi</label>
+                    <input type="password" class="form-control" id="regPassword" placeholder="Minimal 6 karakter" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="regConfirmPassword" class="form-label fw-semibold small">Konfirmasi Kata Sandi</label>
+                    <input type="password" class="form-control" id="regConfirmPassword" placeholder="Ulangi kata sandi" required>
+                  </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="submit" class="btn btn-pine">
+                    Daftar Sekarang
+                  </button>
+                  <a href="index.html" class="btn btn-link text-muted text-decoration-none btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i>Kembali ke Halaman Utama
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

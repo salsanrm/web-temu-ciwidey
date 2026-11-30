@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Layanan — TemuCiwidey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="py-5">
+    <div class="container">
+      <!-- Breadcrumb & Tombol Kembali -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-deep-pine text-decoration-none fw-semibold">Halaman Utama</a></li>
+            <li class="breadcrumb-item active" aria-current="page" id="detailBreadcrumbName">Detail Layanan</li>
+          </ol>
+        </nav>
+        <a href="index.html#katalog" class="btn btn-outline-pine btn-sm">
+          <i class="bi bi-arrow-left me-1"></i>Kembali ke Halaman Utama
+        </a>
+      </div>
+
+      <!-- Not Found State -->
+      <div id="detailNotFound" class="card border-0 shadow-sm p-5 text-center d-none">
+        <i class="bi bi-exclamation-triangle-fill text-terracotta fs-1 mb-3"></i>
+        <h3 class="fw-bold text-charcoal">Data Layanan Tidak Ditemukan</h3>
+        <p class="text-muted mb-4">Parameter ID layanan tidak valid atau layanan belum tersedia di katalog TemuCiwidey.</p>
+        <div>
+          <a href="index.html" class="btn btn-pine">Kembali ke Katalog Utama</a>
+        </div>
+      </div>
+
+      <!-- Konten Detail Dinamis -->
+      <div id="detailContentWrapper" class="d-none">
+        <div class="row g-4">
+          <!-- Kolom Kiri: Gambar + Deskripsi + Konten Dinamis Kategori -->
+          <div class="col-lg-8">
+            <div class="mb-4 position-relative">
+              <img src="" alt="" id="detailImage" class="detail-hero-img shadow-sm">
+            </div>
+
+            <div class="detail-spec-box mb-4">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge bg-charcoal text-white px-3 py-2" id="detailKode"></span>
+                <span class="badge px-3 py-2" id="detailKategoriBadge"></span>
+                <span class="badge px-3 py-2" id="detailStatusBadge"></span>
+              </div>
+              <h1 class="h3 fw-bold text-deep-pine mb-2" id="detailNama"></h1>
+              <p class="text-muted mb-3">
+                <i class="bi bi-geo-alt-fill text-terracotta me-1"></i>
+                <span id="detailLokasi"></span>
+              </p>
+              <hr class="border-secondary-subtle">
+              <h5 class="fw-bold text-charcoal mb-2">Deskripsi Layanan</h5>
+              <p class="text-muted mb-0 lh-lg" id="detailDeskripsi"></p>
+            </div>
+
+            <!-- Fasilitas Include -->
+            <div class="detail-spec-box mb-4">
+              <h5 class="fw-bold text-deep-pine mb-3">
+                <i class="bi bi-check2-circle text-tea-leaf me-2"></i>Fasilitas yang Termasuk (Include)
+              </h5>
+              <div class="row g-2" id="detailFasilitasList"></div>
+            </div>
+
+            <!-- Konten Dinamis Spesifik Kategori -->
+            <div class="detail-spec-box" id="detailCategorySpecificBox">
+              <!-- Diisi oleh js/main.js sesuai kategori: paket_wisata / jasa_dokumentasi / tiket_wisata -->
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Ringkasan Harga, Kuota & Simulasi Pemesanan -->
+          <div class="col-lg-4">
+            <div class="detail-spec-box sticky-lg-top" style="top: 90px;">
+              <span class="text-uppercase small fw-bold text-tea-leaf">Ringkasan Penawaran</span>
+              <div class="d-flex align-items-baseline gap-2 mt-2 mb-3">
+                <span class="h4 fw-bold text-terracotta mb-0" id="detailHarga"></span>
+                <span class="small text-muted" id="detailHargaUnit"></span>
+              </div>
+
+              <div class="d-grid gap-3 p-3 rounded-3 bg-tea-mist mb-4">
+                <div class="d-flex justify-content-between align-items-center gap-3 small">
+                  <span class="text-muted"><i class="bi bi-clock me-2 text-deep-pine"></i>Durasi / Berlaku</span>
+                  <span class="fw-semibold text-charcoal text-end" id="detailDurasi"></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center gap-3 small">
+                  <span class="text-muted"><i class="bi bi-people me-2 text-deep-pine"></i>Kapasitas / Kuota</span>
+                  <span class="fw-semibold text-charcoal text-end" id="detailKuota"></span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center gap-3 small">
+                  <span class="text-muted"><i class="bi bi-tag me-2 text-deep-pine"></i>Kode Layanan</span>
+                  <span class="fw-semibold text-charcoal" id="detailKodeSide"></span>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="button" id="openBookingSimBtn" class="btn btn-terracotta" data-bs-toggle="modal" data-bs-target="#bookingSimulationModal">
+                  <i class="bi bi-whatsapp me-2"></i>Simulasi Pesan / Konsultasi
+                </button>
+                <a href="index.html#katalog" class="btn btn-outline-pine">
+                  <i class="bi bi-arrow-left me-1"></i>Kembali ke Halaman Utama
+                </a>
+              </div>
+
+              <div class="mt-3 pt-3 border-top small text-muted">
+                <i class="bi bi-info-circle me-1 text-tea-leaf"></i>
+                Konfirmasi jadwal &amp; ketersediaan slot akan dipandu langsung oleh Koordinator TemuCiwidey.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Simulasi Pesan / Konsultasi -->
+  <div class="modal fade" id="bookingSimulationModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-deep-pine text-white">
+          <h5 class="modal-title fw-bold" id="bookingModalLabel">
+            <i class="bi bi-calendar-check me-2 text-terracotta"></i>Simulasi Pemesanan &amp; Konsultasi
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="p-3 rounded-3 bg-tea-mist mb-3">
+            <div class="small text-muted">Layanan Dipilih:</div>
+            <div class="fw-bold text-deep-pine" id="modalServiceTitle"></div>
+            <div class="small text-terracotta fw-semibold" id="modalServicePrice"></div>
+          </div>
+          <form id="bookingSimulationForm">
+            <div class="mb-3">
+              <label for="simNamaPemesan" class="form-label fw-semibold small">Nama Pemesan</label>
+              <input type="text" class="form-control" id="simNamaPemesan" placeholder="Contoh: Raka Pratama" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="simTanggal" class="form-label fw-semibold small">Rencana Tanggal</label>
+                <input type="date" class="form-control" id="simTanggal" required>
+              </div>
+              <div class="col-6">
+                <label for="simJumlah" class="form-label fw-semibold small">Jumlah Pax / Unit</label>
+                <input type="number" class="form-control" id="simJumlah" min="1" value="2" required>
+              </div>
+            </div>
+            <div id="simResultBox" class="alert alert-success d-none small mb-3"></div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-pine">
+                <i class="bi bi-calculator me-1"></i>Hitung Estimasi &amp; Buat Ringkasan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

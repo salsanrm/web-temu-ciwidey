@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Utama (Dashboard) — TemuCiwidey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <header id="siteHeader"></header>
+
+  <main class="py-5">
+    <div class="container">
+      <!-- Header Dashboard -->
+      <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 p-4 rounded-4 bg-white border">
+        <div>
+          <span id="dashboardUserRole" class="badge bg-tea-mist text-deep-pine mb-2">
+            <i class="bi bi-shield-lock-fill me-1"></i>Dashboard Internal Pasca-Login
+          </span>
+          <h1 class="h4 fw-bold text-deep-pine mb-1">Menu Utama Pengelola TemuCiwidey</h1>
+          <p class="text-muted small mb-0">
+            Selamat datang, <strong id="dashboardUserName" class="text-charcoal">Koordinator</strong> (<span
+              id="dashboardUserHandle" class="text-tea-leaf"></span>). Pantau inventaris layanan terpadu Ciwidey di
+            bawah ini.
+          </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="index.html#katalog" class="btn btn-outline-pine">
+            <i class="bi bi-eye me-1"></i>Lihat Katalog Publik
+          </a>
+          <button type="button" class="btn btn-terracotta" id="dashboardLogoutBtn">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik (4 Widget Angka) -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="stat-widget shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-semibold text-muted">Total Layanan</span>
+              <i class="bi bi-grid-1x2-fill text-deep-pine fs-5"></i>
+            </div>
+            <div class="h3 fw-bold text-deep-pine mb-0 stat-number" id="statTotalLayanan">0</div>
+            <small class="text-muted">Seluruh entitas terpadu</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-widget accent-tea shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-semibold text-muted">Paket Wisata Ciwidey</span>
+              <i class="bi bi-signpost-split-fill text-tea-leaf fs-5"></i>
+            </div>
+            <div class="h3 fw-bold text-tea-leaf mb-0 stat-number" id="statPaketWisata">0</div>
+            <small class="text-muted">Trip &amp; glamping</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-widget accent-terracotta shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-semibold text-muted">Jasa Dokumentasi</span>
+              <i class="bi bi-camera-reels-fill text-terracotta fs-5"></i>
+            </div>
+            <div class="h3 fw-bold text-terracotta mb-0 stat-number" id="statJasaDokumentasi">0</div>
+            <small class="text-muted">Foto &amp; drone video</small>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-widget accent-slate shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-semibold text-muted">Tiket Wisata</span>
+              <i class="bi bi-ticket-perforated-fill text-charcoal fs-5"></i>
+            </div>
+            <div class="h3 fw-bold text-charcoal mb-0 stat-number" id="statTiketWisata">0</div>
+            <small class="text-muted">E-ticket destinasi</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Inventaris Layanan -->
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div
+          class="card-header bg-white py-3 px-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 border-bottom">
+          <div>
+            <h5 class="fw-bold text-deep-pine mb-0">Katalog Layanan</h5>
+            <small class="text-muted">Kelola Katalog Layanan</small>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-pine btn-sm d-none" id="createServiceBtn" data-bs-toggle="modal"
+              data-bs-target="#serviceFormModal">
+              <i class="bi bi-plus-lg me-1"></i>Tambah Layanan
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="resetDemoServicesBtn">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Data Awal
+            </button>
+            <select id="dashboardFilterKategori" class="form-select form-select-sm w-auto"
+              aria-label="Filter Kategori Dashboard">
+              <option value="semua">Semua Kategori</option>
+              <option value="paket_wisata">Paket Wisata Ciwidey</option>
+              <option value="jasa_dokumentasi">Jasa Dokumentasi</option>
+              <option value="tiket_wisata">Tiket Wisata</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 table-temuciwidey">
+            <thead>
+              <tr>
+                <th class="ps-4">Kode</th>
+                <th>Nama Layanan</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Durasi / Berlaku</th>
+                <th>Kuota / Slot</th>
+                <th>Status</th>
+                <th class="pe-4 text-end">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTableBody">
+              <!-- Dirender oleh js/main.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="serviceFormModal" tabindex="-1" aria-labelledby="serviceFormModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="serviceForm">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5 fw-bold text-deep-pine" id="serviceFormModalTitle">Tambah Layanan</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="serviceCode" class="form-label">Kode layanan</label>
+                <input id="serviceCode" class="form-control" required maxlength="30">
+              </div>
+              <div class="col-md-8">
+                <label for="serviceName" class="form-label">Nama layanan</label>
+                <input id="serviceName" class="form-control" required maxlength="180">
+              </div>
+              <div class="col-md-6">
+                <label for="serviceCategory" class="form-label">Kategori</label>
+                <select id="serviceCategory" class="form-select" required>
+                  <option value="paket_wisata">Paket Wisata</option>
+                  <option value="jasa_dokumentasi">Jasa Dokumentasi</option>
+                  <option value="tiket_wisata">Tiket Wisata</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="serviceStatus" class="form-label">Status</label>
+                <select id="serviceStatus" class="form-select" required>
+                  <option value="tersedia">Tersedia</option>
+                  <option value="kuota_terbatas">Kuota Terbatas</option>
+                  <option value="habis">Habis</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="serviceLocation" class="form-label">Lokasi</label>
+                <input id="serviceLocation" class="form-control" required maxlength="255">
+              </div>
+              <div class="col-md-4">
+                <label for="servicePrice" class="form-label">Harga (Rp)</label>
+                <input id="servicePrice" type="number" class="form-control" required min="0" step="1">
+              </div>
+              <div class="col-md-4">
+                <label for="serviceDuration" class="form-label">Durasi / berlaku</label>
+                <input id="serviceDuration" class="form-control" required maxlength="120">
+              </div>
+              <div class="col-md-4">
+                <label for="serviceCapacity" class="form-label">Kapasitas / kuota</label>
+                <input id="serviceCapacity" class="form-control" required maxlength="120">
+              </div>
+              <div class="col-12">
+                <label for="serviceFacilities" class="form-label">Fasilitas (satu per baris)</label>
+                <textarea id="serviceFacilities" class="form-control" rows="3" required></textarea>
+              </div>
+              <div class="col-12">
+                <label for="serviceDescription" class="form-label">Deskripsi</label>
+                <textarea id="serviceDescription" class="form-control" rows="3" required></textarea>
+              </div>
+              <div class="col-12">
+                <label for="serviceImage" class="form-label">Path gambar</label>
+                <input id="serviceImage" class="form-control" list="serviceImageOptions" required
+                  placeholder="assets/images/trp-kawah-putih.jpg">
+                <datalist id="serviceImageOptions">
+                  <option value="assets/images/trp-kawah-putih.jpg">
+                  <option value="assets/images/trp-tea-walk.jpg">
+                  <option value="assets/images/doc-family-trip.jpg">
+                  <option value="assets/images/doc-drone-reels.jpg">
+                  <option value="assets/images/tkt-kawah-putih.jpg">
+                  <option value="assets/images/tkt-ranca-upas.svg">
+                </datalist>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-pine"><i class="bi bi-check-lg me-1"></i>Simpan Layanan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

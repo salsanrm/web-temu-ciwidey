@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "TemuCiwidey RESTful CRUD API",
+    "_postman_id": "7f3a9d22-4b51-4e92-b0d4-242011015001",
+    "description": "Koleksi pengujian endpoint CRUD RESTful API TemuCiwidey. API dijalankan dengan Node.js dan menyimpan data dummy di JSON.\n\nAtur variable `base_url` ke http://localhost:8000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "created_service_id",
+      "value": "7",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Services (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/services",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "services"
+          ]
+        },
+        "description": "Mengambil seluruh daftar paket wisata, jasa dokumentasi, dan tiket wisata."
+      }
+    },
+    {
+      "name": "2. GET Service By ID (200 OK)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/services/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "services",
+            "1"
+          ]
+        },
+        "description": "Mengambil detail 1 layanan berdasarkan parameter ID."
+      }
+    },
+    {
+      "name": "2b. GET Service By ID - Not Found (404)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/services/9999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "services",
+            "9999"
+          ]
+        },
+        "description": "Pengujian skenario gagal 404 Not Found ketika ID tidak ditemukan."
+      }
+    },
+    {
+      "name": "3. POST Create New Service (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data.id) {",
+              "    pm.collectionVariables.set('created_service_id', String(json.data.id));",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kode_layanan\": \"CWD-TRP03\",\n  \"nama_layanan\": \"Private Jeep Offroad Situ Patenggang & Kawah Rengganis\",\n  \"kategori\": \"paket_wisata\",\n  \"lokasi\": \"Situ Patenggang & Kawah Rengganis, Rancabali, Ciwidey\",\n  \"harga\": 780000,\n  \"durasi_atau_berlaku\": \"Half Day (08.00 - 13.00 WIB)\",\n  \"kapasitas_atau_kuota\": \"Maks. 4 Peserta / Jeep\",\n  \"fasilitas_include\": [\n    \"Unit Jeep 4x4 + Driver Lokal\",\n    \"Tiket Masuk Kawah Rengganis\",\n    \"Air Mineral & Snack Pagi\",\n    \"Dokumentasi Foto Softfile\"\n  ],\n  \"status\": \"tersedia\",\n  \"deskripsi\": \"Petualangan private jeep menyusuri jalur perkebunan teh Ciwidey menuju Kawah Rengganis dan danau Situ Patenggang.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/services",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "services"
+          ]
+        },
+        "description": "Menambahkan item layanan baru ke file JSON dan menyimpan ID hasil create ke variable `created_service_id`."
+      }
+    },
+    {
+      "name": "3b. POST Create Service - Validation Error (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kode_layanan\": \"\",\n  \"nama_layanan\": \"Paket Uji Invalid\",\n  \"kategori\": \"kategori_tidak_valid\",\n  \"harga\": -5000,\n  \"status\": \"tersedia\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/services",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "services"
+          ]
+        },
+        "description": "Pengujian skenario gagal 400 Bad Request ketika payload tidak memenuhi skema."
+      }
+    },
+    {
+      "name": "4. PUT Update Service By ID (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kode_layanan\": \"CWD-TRP03\",\n  \"nama_layanan\": \"Private Jeep Offroad Situ Patenggang & Suspension Bridge (Updated)\",\n  \"kategori\": \"paket_wisata\",\n  \"lokasi\": \"Situ Patenggang, Jembatan Gantung Rengganis, Ciwidey\",\n  \"harga\": 850000,\n  \"durasi_atau_berlaku\": \"Full Day (08.00 - 15.00 WIB)\",\n  \"kapasitas_atau_kuota\": \"Maks. 4 Peserta / Jeep (Kuota Terbatas)\",\n  \"fasilitas_include\": [\n    \"Unit Jeep 4x4 + Driver Lokal\",\n    \"Tiket Jembatan Gantung Rengganis\",\n    \"Makan Siang Khas Sunda\",\n    \"Dokumentasi Foto & Video Reels\"\n  ],\n  \"status\": \"kuota_terbatas\",\n  \"deskripsi\": \"Paket pembaruan dengan tambahan akses Jembatan Gantung Rengganis dan makan siang khas Sunda di tepi Situ Patenggang.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/services/{{created_service_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "services",
+            "{{created_service_id}}"
+          ]
+        },
+        "description": "Memperbarui keseluruhan data item layanan berdasarkan ID."
+      }
+    },
+    {
+      "name": "5. DELETE Service By ID (200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/services/{{created_service_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "services",
+            "{{created_service_id}}"
+          ]
+        },
+        "description": "Menghapus data layanan dari file JSON berdasarkan ID."
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "kode_layanan": "CWD-TRP01",
+    "nama_layanan": "One Day Trip Eksplorasi Kawah Putih & Rancabali",
+    "kategori": "paket_wisata",
+    "lokasi": "Kawah Putih, Ranca Upas & Perkebunan Teh Rancabali, Ciwidey",
+    "harga": 350000,
+    "durasi_atau_berlaku": "1 Hari (07.00 - 16.00 WIB)",
+    "kapasitas_atau_kuota": "Min. 4 Peserta",
+    "fasilitas_include": [
+      "Transportasi Lokal Ciwidey",
+      "Tiket Masuk Destinasi",
+      "Dokumentasi Foto Softfile",
+      "Local Guide"
+    ],
+    "status": "tersedia",
+    "deskripsi": "Paket wisata harian menyusuri keindahan alam Ciwidey dari kawah vulkanik hingga hamparan kebun teh dengan fasilitas lengkap dan pendampingan pemandu lokal berpengalaman."
+  },
+  {
+    "id": 2,
+    "kode_layanan": "CWD-TRP02",
+    "nama_layanan": "Ciwidey Sunrise Tea Walk & Glamping Experience",
+    "kategori": "paket_wisata",
+    "lokasi": "Bukit Sunan Ibu, Perkebunan Teh Rancabali & Glamping Lakeside",
+    "harga": 525000,
+    "durasi_atau_berlaku": "2 Hari 1 Malam",
+    "kapasitas_atau_kuota": "Maks. 12 Peserta (Sisa 3 Slot)",
+    "fasilitas_include": [
+      "Tenda Glamping Kapasitas 4 Orang",
+      "Sarapan Pagi & Teh Hangat Khas Ciwidey",
+      "Sunrise Guide Sunan Ibu",
+      "Api Unggun & Barbeque Malam"
+    ],
+    "status": "kuota_terbatas",
+    "deskripsi": "Pengalaman menginap bernuansa alam di dataran tinggi Ciwidey lengkap dengan trekking pagi menyusuri perkebunan teh berkabut dan menikmati matahari terbit dari puncak Sunan Ibu."
+  },
+  {
+    "id": 3,
+    "kode_layanan": "CWD-DOC01",
+    "nama_layanan": "Paket Dokumentasi Trip & Family Photography Ciwidey",
+    "kategori": "jasa_dokumentasi",
+    "lokasi": "Area Wisata Ciwidey (Kawah Putih, Ranca Upas, Rancabali)",
+    "harga": 650000,
+    "durasi_atau_berlaku": "4 Jam Sesi Liputan",
+    "kapasitas_atau_kuota": "1 Fotografer Profesional",
+    "fasilitas_include": [
+      "60+ Foto Edited High-Res",
+      "Seluruh File Mentah (Google Drive)",
+      "Kamera Mirrorless Full-Frame",
+      "Arahan Pose & Spot Terbaik"
+    ],
+    "status": "tersedia",
+    "deskripsi": "Layanan fotografer lokal profesional untuk mengabadikan momen liburan keluarga, pasangan, maupun rombongan wisata di spot-spot ikonik Ciwidey dengan hasil warna estetik."
+  },
+  {
+    "id": 4,
+    "kode_layanan": "CWD-DOC02",
+    "nama_layanan": "Cinematic Drone & Reels Video Production Ciwidey",
+    "kategori": "jasa_dokumentasi",
+    "lokasi": "Seluruh Destinasi Ciwidey & Situ Patenggang",
+    "harga": 1250000,
+    "durasi_atau_berlaku": "6 Jam Sesi Produksi",
+    "kapasitas_atau_kuota": "2 Kru (Pilot Drone & Videografer)",
+    "fasilitas_include": [
+      "1 Video Cinematic 1-3 Menit (4K)",
+      "2 Video Reels Vertikal Siap Posting",
+      "Pengambilan Gambar Drone Aerial",
+      "Color Grading & Audio Mixing"
+    ],
+    "status": "kuota_terbatas",
+    "deskripsi": "Produksi video sinematik menggunakan drone dan kamera stabilizer untuk kebutuhan dokumentasi gathering kantor, prewedding, atau konten kreator di lanskap pegunungan Ciwidey."
+  },
+  {
+    "id": 5,
+    "kode_layanan": "CWD-TKT01",
+    "nama_layanan": "E-Ticket Masuk Kawah Putih & Sunan Ibu Sunrise",
+    "kategori": "tiket_wisata",
+    "lokasi": "Kawasan Wisata Kawah Putih, Sugihmukti, Ciwidey",
+    "harga": 85000,
+    "durasi_atau_berlaku": "Berlaku 1 Hari Kunjungan (07.00 - 17.00 WIB)",
+    "kapasitas_atau_kuota": "Tersedia 120 Kuota/Hari",
+    "fasilitas_include": [
+      "Tiket Masuk Kawasan Kawah Putih",
+      "Akses Jembatan Kayu Sunan Ibu",
+      "Asuransi Pengunjung Wisata",
+      "Voucher Minuman Hangat di Shelter"
+    ],
+    "status": "tersedia",
+    "deskripsi": "Tiket masuk resmi berbasis digital untuk menikmati pesona danau kawah belerang Kawah Putih serta panorama matahari terbit dari gardu pandang Sunan Ibu tanpa antre loket fisik."
+  },
+  {
+    "id": 6,
+    "kode_layanan": "CWD-TKT02",
+    "nama_layanan": "E-Ticket Ranca Upas Penangkaran Rusa & Kolam Air Panas",
+    "kategori": "tiket_wisata",
+    "lokasi": "Kampung Cai Ranca Upas, Alam Endah, Ciwidey",
+    "harga": 65000,
+    "durasi_atau_berlaku": "Berlaku 1 Hari Kunjungan (08.00 - 17.00 WIB)",
+    "kapasitas_atau_kuota": "Tersedia 85 Kuota/Hari",
+    "fasilitas_include": [
+      "Tiket Masuk Kampung Cai Ranca Upas",
+      "Akses Area Penangkaran Rusa",
+      "Tiket Kolam Pemandian Air Panas Alami",
+      "1 Paket Pakan Wortel Rusa"
+    ],
+    "status": "tersedia",
+    "deskripsi": "E-ticket terpadu untuk berinteraksi langsung dengan rusa jinak di padang savana Ranca Upas sekaligus relaksasi di kolam pemandian air panas alami khas pegunungan Ciwidey."
+  }
+]

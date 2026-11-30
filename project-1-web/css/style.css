@@ -1,0 +1,443 @@
+/* ==========================================================================
+   TemuCiwidey — Stylesheet Utama
+   Color Palette: Deep Pine, Tea Leaf, Terracotta, Charcoal Slate
+   ========================================================================== */
+
+:root {
+  --deep-pine: #1b3b2b;
+  --deep-pine-dark: #132a1e;
+  --tea-leaf: #4a7c59;
+  --tea-leaf-light: #649673;
+  --tea-mist: #eaf1ec;
+  --terracotta: #c86442;
+  --terracotta-dark: #a94f31;
+  --terracotta-soft: #f9ebe5;
+  --charcoal-slate: #262d31;
+  --charcoal-muted: #525d63;
+  --surface-cream: #f7f8f5;
+  --border-soft: #dde4de;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  background-color: var(--surface-cream);
+  color: var(--charcoal-slate);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+h1, .h1 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); }
+h2, .h2 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+h3, .h3 { font-size: 1.2rem; }
+h4, .h4 { font-size: 1.08rem; }
+h5, .h5 { font-size: 1rem; }
+h6, .h6 { font-size: 0.92rem; }
+
+.hero-title {
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  line-height: 1.3;
+}
+
+.hero-subtitle {
+  font-size: 0.975rem;
+  line-height: 1.65;
+}
+
+.stat-number {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.btn {
+  font-size: 0.9rem;
+}
+
+.btn-sm {
+  font-size: 0.825rem;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Override Bootstrap Theme Utilities */
+.bg-deep-pine {
+  background-color: var(--deep-pine) !important;
+}
+
+.bg-tea-leaf {
+  background-color: var(--tea-leaf) !important;
+}
+
+.bg-tea-mist {
+  background-color: var(--tea-mist) !important;
+}
+
+.bg-terracotta {
+  background-color: var(--terracotta) !important;
+}
+
+.bg-charcoal {
+  background-color: var(--charcoal-slate) !important;
+}
+
+.text-deep-pine {
+  color: var(--deep-pine) !important;
+}
+
+.text-tea-leaf {
+  color: var(--tea-leaf) !important;
+}
+
+.text-terracotta {
+  color: var(--terracotta) !important;
+}
+
+.text-charcoal {
+  color: var(--charcoal-slate) !important;
+}
+
+.btn-pine {
+  background-color: var(--deep-pine);
+  border-color: var(--deep-pine);
+  color: #ffffff;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-pine:hover,
+.btn-pine:focus {
+  background-color: var(--deep-pine-dark);
+  border-color: var(--deep-pine-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-terracotta {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #ffffff;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-terracotta:hover,
+.btn-terracotta:focus {
+  background-color: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-outline-pine {
+  border-color: var(--deep-pine);
+  color: var(--deep-pine);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-pine:hover,
+.btn-outline-pine.active {
+  background-color: var(--deep-pine);
+  border-color: var(--deep-pine);
+  color: #ffffff;
+}
+
+/* Navbar */
+.navbar-temuciwidey {
+  background-color: rgba(27, 59, 43, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-temuciwidey .navbar-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.navbar-temuciwidey .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.navbar-temuciwidey .nav-link:hover,
+.navbar-temuciwidey .nav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(125deg, rgba(19, 42, 30, 0.94) 0%, rgba(27, 59, 43, 0.88) 55%, rgba(74, 124, 89, 0.82) 100%),
+              url('../assets/images/trp-tea-walk.jpg') center/cover no-repeat;
+  color: #ffffff;
+  padding: 3.25rem 0 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(200, 100, 66, 0.2);
+  border: 1px solid rgba(200, 100, 66, 0.55);
+  color: #ffdcd0;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero-glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+/* Feature / Company Pillars */
+.pillar-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(27, 59, 43, 0.08);
+}
+
+.pillar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+/* Filter Pills */
+.filter-btn {
+  border: 1px solid var(--border-soft);
+  background-color: #ffffff;
+  color: var(--charcoal-slate);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--tea-leaf);
+  color: var(--deep-pine);
+  background-color: var(--tea-mist);
+}
+
+.filter-btn.active {
+  background-color: var(--deep-pine);
+  border-color: var(--deep-pine);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(27, 59, 43, 0.22);
+}
+
+/* Service Cards */
+.service-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(38, 45, 49, 0.1);
+}
+
+.service-card-img-wrap {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background-color: var(--tea-mist);
+}
+
+.service-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.service-card:hover .service-card-img-wrap img {
+  transform: scale(1.04);
+}
+
+.service-code-chip {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  background-color: rgba(38, 45, 49, 0.86);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.45rem;
+}
+
+.badge-cat-paket {
+  background-color: var(--tea-mist);
+  color: var(--deep-pine);
+  border: 1px solid rgba(74, 124, 89, 0.3);
+}
+
+.badge-cat-dok {
+  background-color: var(--terracotta-soft);
+  color: var(--terracotta-dark);
+  border: 1px solid rgba(200, 100, 66, 0.3);
+}
+
+.badge-cat-tiket {
+  background-color: #e9eef2;
+  color: var(--charcoal-slate);
+  border: 1px solid #cbd5dd;
+}
+
+.badge-status-tersedia {
+  background-color: #dff3e4;
+  color: #165b33;
+}
+
+.badge-status-terbatas {
+  background-color: #fde9df;
+  color: #9f3e1d;
+}
+
+.badge-status-habis {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+/* Detail Page */
+.detail-hero-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid var(--border-soft);
+}
+
+.detail-spec-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.timeline-item {
+  border-left: 3px solid var(--tea-leaf);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Auth Pages (Login & Register) */
+.auth-wrapper {
+  min-height: calc(100vh - 200px);
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+}
+
+.auth-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(27, 59, 43, 0.08);
+}
+
+.auth-side-panel {
+  background: linear-gradient(155deg, var(--deep-pine) 0%, var(--charcoal-slate) 100%);
+  color: #ffffff;
+  padding: 2.5rem;
+}
+
+/* Dashboard */
+.stat-widget {
+  background-color: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  padding: 1.35rem;
+  border-left: 4px solid var(--deep-pine);
+  height: 100%;
+}
+
+.stat-widget.accent-tea {
+  border-left-color: var(--tea-leaf);
+}
+
+.stat-widget.accent-terracotta {
+  border-left-color: var(--terracotta);
+}
+
+.stat-widget.accent-slate {
+  border-left-color: var(--charcoal-slate);
+}
+
+.table-temuciwidey thead th {
+  background-color: var(--deep-pine);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  white-space: nowrap;
+}
+
+/* Footer */
+.footer-temuciwidey {
+  background-color: var(--charcoal-slate);
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: auto;
+}
+
+.footer-copyright-bar {
+  background-color: #1c2225;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.9rem;
+}

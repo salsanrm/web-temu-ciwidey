@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Ilustrasi Savana Ranca Upas Ciwidey">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9E8DE"/>
+      <stop offset="65%" stop-color="#EEF4EE"/>
+      <stop offset="100%" stop-color="#F7E4D8"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A7C59"/>
+      <stop offset="100%" stop-color="#1B3B2B"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B8E69"/>
+      <stop offset="100%" stop-color="#356144"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="630" cy="110" r="46" fill="#C86442" opacity="0.85"/>
+  <circle cx="630" cy="110" r="68" fill="#C86442" opacity="0.18"/>
+  <path d="M0 245 Q180 155 390 215 T800 185 L800 450 L0 450 Z" fill="#315C44" opacity="0.55"/>
+  <path d="M0 280 Q240 215 480 265 T800 240 L800 450 L0 450 Z" fill="url(#hill1)"/>
+  <path d="M0 325 Q300 295 560 320 T800 310 L800 450 L0 450 Z" fill="url(#meadow)"/>
+  <!-- Pine trees silhouette -->
+  <g fill="#1B3B2B">
+    <polygon points="85,295 108,210 131,295"/>
+    <polygon points="90,260 108,195 126,260"/>
+    <polygon points="135,302 155,230 175,302"/>
+    <polygon points="645,288 672,190 699,288"/>
+    <polygon points="652,248 672,175 692,248"/>
+    <polygon points="705,296 728,220 751,296"/>
+  </g>
+  <!-- Morning mist bands -->
+  <ellipse cx="340" cy="282" rx="210" ry="14" fill="#FFFFFF" opacity="0.32"/>
+  <ellipse cx="560" cy="306" rx="165" ry="10" fill="#FFFFFF" opacity="0.24"/>
+  <!-- Stylized spotted deer silhouettes -->
+  <g transform="translate(300,322)" fill="#C86442">
+    <ellipse cx="38" cy="36" rx="28" ry="15"/>
+    <rect x="18" y="44" width="6" height="24" rx="3"/>
+    <rect x="29" y="45" width="6" height="23" rx="3"/>
+    <rect x="46" y="45" width="6" height="23" rx="3"/>
+    <rect x="55" y="44" width="6" height="24" rx="3"/>
+    <path d="M56 30 L68 8 L76 11 L65 36 Z"/>
+    <ellipse cx="75" cy="9" rx="11" ry="7"/>
+    <path d="M70 4 L64 -8 M70 -2 L74 -9 M76 3 L83 -7" stroke="#262D31" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="32" cy="33" r="2.2" fill="#F5E9E0"/>
+    <circle cx="41" cy="30" r="2.2" fill="#F5E9E0"/>
+    <circle cx="48" cy="36" r="2.2" fill="#F5E9E0"/>
+  </g>
+  <g transform="translate(415,342) scale(0.78)" fill="#A94E30">
+    <ellipse cx="38" cy="36" rx="28" ry="15"/>
+    <rect x="18" y="44" width="6" height="24" rx="3"/>
+    <rect x="29" y="45" width="6" height="23" rx="3"/>
+    <rect x="46" y="45" width="6" height="23" rx="3"/>
+    <rect x="55" y="44" width="6" height="24" rx="3"/>
+    <path d="M22 30 L10 10 L18 7 L29 34 Z"/>
+    <ellipse cx="10" cy="10" rx="10" ry="6"/>
+    <circle cx="35" cy="33" r="2.2" fill="#F5E9E0"/>
+    <circle cx="45" cy="35" r="2.2" fill="#F5E9E0"/>
+  </g>
+</svg>
